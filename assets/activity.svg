@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 200" width="860" height="200" fill="none" role="img" aria-label="ACTIVITY / LAST 12 MONTHS">
+  <defs>
+    <radialGradient id="acg1" cx="40" cy="0" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#47C2FF" stop-opacity="0.20"/><stop offset="1" stop-color="#47C2FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="acg2" cx="860" cy="200" r="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7D8CFF" stop-opacity="0.16"/><stop offset="1" stop-color="#7D8CFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="acgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0 H0 V36" fill="none" stroke="#94B4DC" stroke-width="1" stroke-opacity="0.12"/>
+    </pattern>
+    <clipPath id="acclip"><rect x="0.5" y="0.5" width="859" height="199" rx="13.5"/></clipPath>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="859" height="199" rx="13.5" fill="#0A101D" fill-opacity="0.94"/>
+  <g clip-path="url(#acclip)">
+    <rect width="860" height="200" fill="url(#acg1)"/>
+    <rect width="860" height="200" fill="url(#acgrid)"/>
+    <rect width="860" height="200" fill="url(#acg2)"/>
+    <rect width="860" height="1.5" fill="#FFFFFF" opacity="0.10"/>
+  </g>
+  <rect x="0.5" y="0.5" width="859" height="199" rx="13.5" stroke="#94B4DC" stroke-opacity="0.28"/>
+
+  <circle cx="24" cy="28" r="3.4" fill="#47C2FF">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="3.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="36" y="32" fill="#47C2FF" font-size="10" font-weight="600" letter-spacing="2.4" font-family="ui-monospace, Consolas, 'DejaVu Sans Mono', monospace">ACTIVITY / LAST 12 MONTHS</text>
+  <text x="840" y="32" fill="#9AA4B2" font-size="8" letter-spacing="1.4" text-anchor="end" opacity="0.8" font-family="ui-monospace, Consolas, 'DejaVu Sans Mono', monospace">AWAITING FIRST BUILD</text>
+
+  <path d="M20 108 H840" stroke="#94B4DC" stroke-opacity="0.22" stroke-width="1"/>
+</svg>

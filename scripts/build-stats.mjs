@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Builds assets/stats.svg and assets/top-langs.svg from the GitHub API.
+ * Builds assets/stats.svg, assets/top-langs.svg and assets/activity.svg from
+ * the GitHub API.
  *
  * The public github-readme-stats instance went dark (503 DEPLOYMENT_PAUSED),
  * which is what a free third-party image service does sooner or later. These
@@ -57,7 +58,7 @@ function ramp(t) {
 }
 
 /** Panel chrome shared by both cards: dark plate, faint grid, glows, bevel. */
-function shell(id, title, body, note) {
+function shell(id, title, body, note, W = 410, H = 200) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" fill="none" role="img" aria-label="${esc(title)}">
   <defs>
     <radialGradient id="${id}g1" cx="40" cy="0" r="330" gradientUnits="userSpaceOnUse">
@@ -132,13 +133,72 @@ function langsCard(langs, note) {
   return shell("tl", "TOP LANGUAGES", body, note);
 }
 
+/**
+ * A year of contributions drawn the way a DAW draws audio: one mirrored bar per
+ * day, so busy stretches read as loud passages and quiet weeks as near silence.
+ */
+function activityCard(a, stamp) {
+  const AW = 860;
+  const X0 = PAD;
+  const X1 = AW - PAD;
+  const YC = 108;
+  const MAXH = 46;
+  const days = a ? a.days : [];
+  const n = days.length;
+
+  let body = `  <path d="M${X0} ${YC} H${X1}" stroke="${C.line}" stroke-opacity="0.22" stroke-width="1"/>`;
+  let note = stamp;
+  if (n) {
+    const step = (X1 - X0) / n;
+    const peak = Math.max(1, ...days.map((d) => d.count));
+    const active = days.filter((d) => d.count > 0).length;
+    // sqrt keeps an ordinary day visible next to one outlier
+    const bars = days
+      .map((d, i) => {
+        const h = d.count ? Math.max(2, MAXH * Math.sqrt(d.count / peak)) : 0.6;
+        const x = (X0 + (i + 0.5) * step).toFixed(1);
+        return `M${x} ${(YC - h).toFixed(1)}V${(YC + h).toFixed(1)}`;
+      })
+      .join("");
+    const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    const labels = days
+      .map((d, i) => [d, i])
+      .filter(([d, i]) => d.date.endsWith("-01") && i * step < X1 - X0 - 24)
+      .map(([d, i]) => {
+        const x = (X0 + i * step).toFixed(1);
+        return `  <path d="M${x} ${YC + MAXH + 8} v5" stroke="${C.line}" stroke-opacity="0.35"/>
+  <text x="${(+x + 5).toFixed(1)}" y="${YC + MAXH + 14}" fill="${C.muted}" font-size="8.5" letter-spacing="1.5" font-family="${MONO}">${MONTHS[+d.date.slice(5, 7) - 1]}</text>`;
+      })
+      .join("\n");
+    body += `
+  <defs>
+    <linearGradient id="acBars" x1="${X0}" y1="0" x2="${X1}" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="${C.accent}"/><stop offset="0.5" stop-color="${C.indigo}"/><stop offset="1" stop-color="${C.pink}"/>
+    </linearGradient>
+    <linearGradient id="acHead" x1="0" y1="${YC - MAXH - 6}" x2="0" y2="${YC + MAXH + 6}" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="${C.text}" stop-opacity="0"/><stop offset="0.5" stop-color="${C.text}" stop-opacity="0.8"/><stop offset="1" stop-color="${C.text}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="${bars}" stroke="url(#acBars)" stroke-width="${Math.max(1, step * 0.62).toFixed(2)}" stroke-linecap="round"/>
+  <rect x="${X0}" y="${YC - MAXH - 6}" width="1.2" height="${MAXH * 2 + 12}" fill="url(#acHead)">
+    <animate attributeName="x" values="${X0};${X1}" dur="14s" repeatCount="indefinite"/>
+  </rect>
+${labels}`;
+    note = `${fmt(a.total)} CONTRIBUTIONS · ${active} ACTIVE DAYS · PEAK ${peak}/DAY`;
+  }
+  return shell("ac", "ACTIVITY / LAST 12 MONTHS", body, note, AW, H);
+}
+
 // ---- data ------------------------------------------------------------------
 const QUERY = `query($login:String!,$after:String){
   user(login:$login){
     followers{totalCount}
     pullRequests{totalCount}
     issues{totalCount}
-    contributionsCollection{totalCommitContributions restrictedContributionsCount}
+    contributionsCollection{
+      totalCommitContributions restrictedContributionsCount
+      contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}
+    }
     repositories(first:100,after:$after,ownerAffiliations:OWNER,isFork:false){
       totalCount
       pageInfo{hasNextPage endCursor}
@@ -200,7 +260,14 @@ async function fetchStats() {
     .map(([n, v]) => [n, (v / total) * 100]);
 
   const cc = head.contributionsCollection;
+  const cal = cc.contributionCalendar;
   return {
+    activity: {
+      total: cal.totalContributions,
+      days: cal.weeks.flatMap((w) =>
+        w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount }))
+      ),
+    },
     s: {
       commits: cc.totalCommitContributions + cc.restrictedContributionsCount,
       repos,
@@ -213,7 +280,25 @@ async function fetchStats() {
   };
 }
 
+/** A plausible-looking year for --demo: quiet weekends, a few busy stretches. */
+function demoActivity() {
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const days = [];
+  const start = Date.UTC(2025, 10, 30);
+  for (let i = 0; i < 364; i++) {
+    const dt = new Date(start + i * 864e5);
+    const weekend = dt.getUTCDay() % 6 === 0;
+    const busy = 0.55 + 0.45 * Math.sin(i / 23) * Math.sin(i / 7.3);
+    const r = rnd();
+    const count = r < (weekend ? 0.55 : 0.2) ? 0 : Math.round(r * r * 22 * busy);
+    days.push({ date: dt.toISOString().slice(0, 10), count });
+  }
+  return { total: days.reduce((a, d) => a + d.count, 0), days };
+}
+
 const DEMO = {
+  activity: demoActivity(),
   s: { commits: 1284, repos: 44, stars: 97, prs: 63, issues: 21, followers: 18 },
   langs: [
     ["Python", 31.4],
@@ -225,6 +310,7 @@ const DEMO = {
   ],
 };
 const EMPTY = {
+  activity: null,
   s: { commits: null, repos: null, stars: null, prs: null, issues: null, followers: null },
   langs: [],
 };
@@ -262,4 +348,5 @@ const stamp = has("--placeholder")
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, "stats.svg"), statsCard(data.s, stamp));
 writeFileSync(join(OUT, "top-langs.svg"), langsCard(data.langs, langNote));
-console.log(`wrote stats.svg + top-langs.svg to ${OUT}  (${stamp})`);
+writeFileSync(join(OUT, "activity.svg"), activityCard(data.activity, stamp));
+console.log(`wrote stats.svg + top-langs.svg + activity.svg to ${OUT}  (${stamp})`);

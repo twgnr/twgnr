@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127 36" width="127" height="36" fill="none" role="img" aria-label="twgnr.de">
+  <rect x="0.5" y="0.5" width="126" height="35" rx="17.5" fill="#0A101D" fill-opacity="0.95" stroke="#47C2FF" stroke-opacity="0.55"/>
+  <circle cx="18" cy="18" r="3.6" fill="#47C2FF"><animate attributeName="opacity" values="0.5;1;0.5" dur="3.2s" repeatCount="indefinite"/></circle>
+  <text x="34" y="22.5" font-size="13" font-family="ui-monospace, 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" textLength="62.4" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" fill-opacity="0.95" font-weight="600">twgnr.de</text>
+  <path d="M105.4 22 l8 -8 m-6 0 h6 v6" stroke="#47C2FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

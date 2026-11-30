@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 271 36" width="271" height="36" fill="none" role="img" aria-label="Andernach / Cologne, Germany">
+  <rect x="0.5" y="0.5" width="270" height="35" rx="17.5" fill="#0A101D" fill-opacity="0.95" stroke="#7D8CFF" stroke-opacity="0.55"/>
+  <circle cx="18" cy="18" r="5.2" stroke="#7D8CFF" stroke-width="1.5"/><circle cx="18" cy="18" r="1.8" fill="#7D8CFF"/>
+  <text x="34" y="22.5" font-size="13" font-family="ui-monospace, 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" textLength="218.4" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" fill-opacity="0.95" font-weight="600">Andernach / Cologne, Germany</text>
+</svg>

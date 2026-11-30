@@ -1,6 +1,6 @@
 name: Profile stats
 
-# Refreshes assets/stats.svg and assets/top-langs.svg so the README never
+# Refreshes assets/stats.svg, top-langs.svg and activity.svg so the README never
 # depends on a third-party image service being up.
 
 on:
@@ -52,13 +52,13 @@ jobs:
           # a copy aside: if the remote moved while we were building, we replay
           # it onto the new tip instead of merging two generated SVGs.
           mkdir -p "$RUNNER_TEMP/cards"
-          cp assets/stats.svg assets/top-langs.svg "$RUNNER_TEMP/cards/"
+          cp assets/stats.svg assets/top-langs.svg assets/activity.svg "$RUNNER_TEMP/cards/"
 
           for attempt in 1 2 3; do
             git fetch origin "$BRANCH"
             git reset --hard "origin/$BRANCH"
-            cp "$RUNNER_TEMP/cards/stats.svg" "$RUNNER_TEMP/cards/top-langs.svg" assets/
-            git add assets/stats.svg assets/top-langs.svg
+            cp "$RUNNER_TEMP/cards/"*.svg assets/
+            git add assets/stats.svg assets/top-langs.svg assets/activity.svg
 
             if git diff --staged --quiet; then
               echo "cards unchanged"
