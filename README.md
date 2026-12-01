@@ -53,6 +53,7 @@ By day: software engineer and Oracle database specialist. By night the same keyb
 | <a href="assets/projects-full/ai-stock-analyzer.png"><img src="assets/projects/ai-stock-analyzer.png" width="160" alt="" /></a> | **[AI Stock Analyzer](https://github.com/twgnr/ai-stock-analyzer)** | Self-hosted, AI-assisted equity research & portfolio PWA with a multi-provider LLM backend. `Next.js` · `React` · `MongoDB` |
 | <img src="assets/projects/stream-deck-tool.svg" width="160" alt="" /> | **[Stream Deck Tool UI](https://github.com/twgnr/Stream-Deck-Tool-UI)** | Open-source config tool for Elgato Stream Deck — dynamic keys, live metrics, macros. `Python` · `Tkinter` |
 | <a href="assets/projects-full/netfett.png"><img src="assets/projects/netfett.png" width="160" alt="" /></a> | **[NetFett](https://github.com/twgnr/NetFett)** | Network monitor and protocol analyzer in pure Python — raw sockets, no Npcap, and a dissector stack with zero third-party dependencies. `Python` · `PySide6` |
+| <a href="assets/projects-full/wuw.jpg"><img src="assets/projects/wuw.jpg" width="160" alt="" /></a> | **[WuW](https://github.com/twgnr/WuW)** | Live 3D picture of the world in the browser — a globe with flights, satellites, earthquakes, natural events and ships from public sources, plus a solar-system view with asteroids and comets. Runs without a single API key. `Next.js` · `React` · `CesiumJS` |
 
 **Private highlights** — closed source, but this is what they are. Grouped by what they do; click a group to open it.
 
@@ -83,7 +84,7 @@ By day: software engineer and Oracle database specialist. By night the same keyb
 </details>
 
 <details>
-<summary><b>Web &amp; SaaS</b> &nbsp;·&nbsp; 10 projects &nbsp;·&nbsp; <i>self-hosted products, most of them multi-tenant</i></summary>
+<summary><b>Web &amp; SaaS</b> &nbsp;·&nbsp; 9 projects &nbsp;·&nbsp; <i>self-hosted products, most of them multi-tenant</i></summary>
 <br/>
 
 | | Project | What it is |
@@ -97,7 +98,6 @@ By day: software engineer and Oracle database specialist. By night the same keyb
 | <a href="assets/projects-full/chatter.png"><img src="assets/projects/chatter.png" width="160" alt="" /></a> | **Chatter** | Teams-style workspace chat: rooms, DMs and group chats with threads and polls, a shared wiki and whiteboard, and video calls with screen sharing over a mediasoup SFU. Multi-workspace, with a database per workspace, roles and an audit log. `Electron` · `Node.js` · `Socket.IO` · `mediasoup` · `MongoDB` |
 | <a href="assets/projects-full/mediashare.png"><img src="assets/projects/mediashare.png" width="160" alt="" /></a> | **MediaShare** | Shares chosen folders from a Windows PC and serves a web UI for browsing and downloading your films and music on the phone, at home or on the road. Multi-user for family and friends, with per-library access. `.NET 9` · `ASP.NET Core` · `WinForms` |
 | <a href="assets/projects-full/hausverwaltung.png"><img src="assets/projects/hausverwaltung.png" width="160" alt="" /></a> | **Hausverwaltung** | Property management for a small firm, running locally on Windows — double-entry books per property, bank import via CSV, FinTS and EBICS 3.0 (own implementation), owner statements and operating-cost settlements, court cases, assemblies, a tenant and owner portal, and a built-in AI assistant. `Next.js` · `SQLite` · `EBICS` · `FinTS` |
-| <a href="assets/projects-full/wuw.jpg"><img src="assets/projects/wuw.jpg" width="160" alt="" /></a> | **WuW** | Live 3D picture of the world in the browser — a globe with flights, satellites, earthquakes, natural events and ships from public sources, plus a solar-system view with asteroids and comets. Runs without a single API key. `Next.js` · `React` · `CesiumJS` |
 
 </details>
 
