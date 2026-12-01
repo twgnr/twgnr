@@ -10,6 +10,7 @@
 
 <a href="https://twgnr.de"><img src="assets/link-web.svg" height="36" alt="twgnr.de" /></a>&nbsp;
 <a href="https://open.spotify.com/artist/6NUR2aSD2hOttjaN5IuReg"><img src="assets/link-music.svg" height="36" alt="L0wFl0w on Spotify" /></a>&nbsp;
+<a href="https://github.com/sponsors/twgnr"><img src="assets/link-sponsor.svg" height="36" alt="Sponsor twgnr on GitHub" /></a>&nbsp;
 <img src="assets/link-location.svg" height="36" alt="Andernach / Cologne, Germany" />
 
 </div>
@@ -53,7 +54,7 @@ By day: software engineer and Oracle database specialist. By night the same keyb
 | <a href="assets/projects-full/ai-stock-analyzer.png"><img src="assets/projects/ai-stock-analyzer.png" width="160" alt="" /></a> | **[AI Stock Analyzer](https://github.com/twgnr/ai-stock-analyzer)** | Self-hosted, AI-assisted equity research & portfolio PWA with a multi-provider LLM backend. `Next.js` · `React` · `MongoDB` |
 | <img src="assets/projects/stream-deck-tool.svg" width="160" alt="" /> | **[Stream Deck Tool UI](https://github.com/twgnr/Stream-Deck-Tool-UI)** | Open-source config tool for Elgato Stream Deck — dynamic keys, live metrics, macros. `Python` · `Tkinter` |
 | <a href="assets/projects-full/netfett.png"><img src="assets/projects/netfett.png" width="160" alt="" /></a> | **[NetFett](https://github.com/twgnr/NetFett)** | Network monitor and protocol analyzer in pure Python — raw sockets, no Npcap, and a dissector stack with zero third-party dependencies. `Python` · `PySide6` |
-| <a href="assets/projects-full/wuw.jpg"><img src="assets/projects/wuw.jpg" width="160" alt="" /></a> | **[WuW](https://github.com/twgnr/WuW)** | Live 3D picture of the world in the browser — a globe with flights, satellites, earthquakes, natural events and ships from public sources, plus a solar-system view with asteroids and comets. Runs without a single API key. `Next.js` · `React` · `CesiumJS` |
+| <a href="assets/projects-full/wuw.jpg"><img src="assets/projects/wuw.jpg" width="160" alt="" /></a> | **[What's Up World](https://github.com/twgnr/WuW)** | Live 3D picture of the world in the browser — a globe with flights, satellites, earthquakes, natural events and ships from public sources, plus a solar-system view with asteroids and comets. Runs without a single API key. `Next.js` · `React` · `CesiumJS` |
 
 **Private highlights** — closed source, but this is what they are. Grouped by what they do; click a group to open it.
 

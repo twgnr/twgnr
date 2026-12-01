@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 119 36" width="119" height="36" fill="none" role="img" aria-label="Sponsor">
+  <rect x="0.5" y="0.5" width="118" height="35" rx="17.5" fill="#0A101D" fill-opacity="0.95" stroke="#FF4D9D" stroke-opacity="0.55"/>
+  <path d="M18 23.5 C9 17 13 11 18 15 C23 11 27 17 18 23.5Z" fill="#FF4D9D"><animate attributeName="opacity" values="0.6;1;0.6" dur="1.6s" repeatCount="indefinite"/></path>
+  <text x="34" y="22.5" font-size="13" font-family="ui-monospace, 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace" textLength="54.6" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" fill-opacity="0.95" font-weight="600">Sponsor</text>
+  <path d="M97.6 22 l8 -8 m-6 0 h6 v6" stroke="#FF4D9D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

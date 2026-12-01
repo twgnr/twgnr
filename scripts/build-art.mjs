@@ -47,6 +47,7 @@ const LINKS = [
   { file: "link-web.svg", text: "twgnr.de", glyph: "dot", color: "accent", arrow: true },
   { file: "link-music.svg", text: "L0wFl0w on Spotify", glyph: "eq", color: "pink", arrow: true },
   { file: "link-location.svg", text: "Andernach / Cologne, Germany", glyph: "pin", color: "indigo", arrow: false },
+  { file: "link-sponsor.svg", text: "Sponsor", glyph: "heart", color: "pink", arrow: true },
 ];
 
 // ---- design tokens (same palette as build-stats.mjs / twgnr.de) -------------
@@ -412,6 +413,8 @@ function pill({ text, glyph, color, arrow }) {
           `<animate attributeName="y" values="${hs.map((h) => cy + 7 - h).join(";")};${cy + 7 - hs[0]}" dur="${r1(1 + b * 0.17)}s" repeatCount="indefinite"/></rect>`;
       })
       .join(""),
+    heart:
+      `<path d="M${gx} ${cy + 5.5} C${gx - 9} ${cy - 1} ${gx - 5} ${cy - 7} ${gx} ${cy - 3} C${gx + 5} ${cy - 7} ${gx + 9} ${cy - 1} ${gx} ${cy + 5.5}Z" fill="${col}"><animate attributeName="opacity" values="0.6;1;0.6" dur="1.6s" repeatCount="indefinite"/></path>`,
     pin:
       `<circle cx="${gx}" cy="${cy}" r="5.2" stroke="${col}" stroke-width="1.5"/><circle cx="${gx}" cy="${cy}" r="1.8" fill="${col}"/>`,
   };
