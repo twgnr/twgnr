@@ -31,7 +31,7 @@ By day: software engineer and Oracle database specialist. By night the same keyb
 
 ### What I build it with.
 
-<img src="assets/stack.svg" width="100%" alt="Oracle: Oracle DBA, PL/SQL, Oracle APEX. Languages: Python, C++, C#, TypeScript, JavaScript, Java, Kotlin, Perl, Pascal, Delphi. Web: React, Next.js, Node.js, Django, FastAPI, MongoDB. Desktop &amp; mobile: Qt, .NET, Electron, Jetpack Compose, Windows, Linux. Audio: JUCE, VST3, Web Audio API, Ableton Live, Native Instruments." />
+<img src="assets/stack.svg" width="100%" alt="Oracle: Oracle DBA, PL/SQL, Oracle APEX, Oracle ORDS. Languages: Python, C++, C#, TypeScript, JavaScript, Java, Kotlin, Perl, Pascal, Delphi. Web: React, Next.js, Node.js, Django, Flask, FastAPI, MongoDB. Desktop &amp; mobile: Qt, .NET, ASP.NET Core, Electron, Jetpack Compose, Windows, Linux. Audio: JUCE, VST3, Web Audio API, Ableton Live, Native Instruments." />
 
 ---
 

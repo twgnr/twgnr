@@ -36,10 +36,10 @@ const ROLES = [
 
 /** Rows run from the engineer end of the palette to the producer end. */
 const STACK = [
-  ["ORACLE", ["Oracle DBA", "PL/SQL", "Oracle APEX"]],
+  ["ORACLE", ["Oracle DBA", "PL/SQL", "Oracle APEX", "Oracle ORDS"]],
   ["LANGUAGES", ["Python", "C++", "C#", "TypeScript", "JavaScript", "Java", "Kotlin", "Perl", "Pascal", "Delphi"]],
-  ["WEB", ["React", "Next.js", "Node.js", "Django", "FastAPI", "MongoDB"]],
-  ["DESKTOP & MOBILE", ["Qt", ".NET", "Electron", "Jetpack Compose", "Windows", "Linux"]],
+  ["WEB", ["React", "Next.js", "Node.js", "Django", "Flask", "FastAPI", "MongoDB"]],
+  ["DESKTOP & MOBILE", ["Qt", ".NET", "ASP.NET Core", "Electron", "Jetpack Compose", "Windows", "Linux"]],
   ["AUDIO", ["JUCE", "VST3", "Web Audio API", "Ableton Live", "Native Instruments"]],
 ];
 
